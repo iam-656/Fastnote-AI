@@ -1,0 +1,25 @@
+{
+  "name": "fastnote-ai",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "extension",
+    "frontend",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces",
+    "build:extension": "npm run build --workspace=extension",
+    "build:frontend": "npm run build --workspace=frontend",
+    "build:all": "npm run build --workspaces"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.10.2",
+    "@supabase/supabase-js": "^2.104.0",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^1.8.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.40"
+  }
+}

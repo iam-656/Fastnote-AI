@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+websockets
+supabase
+assemblyai
+pydantic
+python-dotenv
+google-generativeai

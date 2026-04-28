@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Fastnote AI</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #111;
+      color: white;
+      margin: 0;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0;
+      background: linear-gradient(to right, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .status-badge {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: #222;
+      color: #888;
+    }
+    .status-recording {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      animation: pulse-red 1.5s ease-in-out infinite;
+    }
+    .status-uploading {
+      background: rgba(168, 85, 247, 0.15);
+      color: #a855f7;
+      animation: pulse-purple 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-red {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    @keyframes pulse-purple {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      font-size: 14px;
+    }
+    .btn-start {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: white;
+    }
+    .btn-start:hover { opacity: 0.85; }
+    .btn-stop {
+      background: #ef4444;
+      color: white;
+    }
+    .btn-stop:hover { opacity: 0.85; }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    #timer {
+      font-size: 28px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      color: #f4f4f5;
+    }
+    .upload-status {
+      display: none;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .upload-status-success {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+    }
+    .upload-status-error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+    .footer {
+      font-size: 12px;
+      text-align: center;
+      color: #666;
+    }
+    .footer a {
+      color: #a855f7;
+      text-decoration: none;
+    }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Fastnote AI</h1>
+      <div id="status" class="status-badge">Idle</div>
+    </div>
+    
+    <div id="auth-msg" style="display:none; text-align:center; padding: 16px 0;">
+      <p style="margin:0 0 12px; font-size: 13px; color: #a1a1aa;">You must be signed in to record meetings.</p>
+      <a href="http://localhost:3000/login" target="_blank" class="btn btn-start" style="display:inline-block; text-decoration:none; padding: 8px 16px;">Sign In</a>
+    </div>
+
+    <div id="main-content">
+      <div id="not-meet-msg" style="display:none; text-align:center; color:#888; font-size:13px; padding: 8px 0;">
+      <p style="margin:0 0 6px;">⚠️ Open a Google Meet call to start recording.</p>
+    </div>
+
+    <div id="recording-info" style="display: none;">
+      <div id="timer">00:00</div>
+      <p style="margin: 4px 0 0; font-size: 11px; text-align: center; color: #666;">
+        Video + Audio recording in progress
+      </p>
+    </div>
+
+    <button id="start-btn" class="btn btn-start">▶ Start Recording</button>
+    <button id="stop-btn" class="btn btn-stop" style="display: none;">⏹ Stop & Save</button>
+
+    <div id="upload-status" class="upload-status"></div>
+
+    <div class="footer">
+      <a href="http://localhost:3000/dashboard" target="_blank">Open Dashboard →</a>
+    </div>
+    </div> <!-- main-content end -->
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

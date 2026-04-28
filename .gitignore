@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.npm/
+package-lock.json
+
+# Build
+dist/
+build/
+.next/
+out/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment
+.env
+.env.local
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Chrome Extension build artifacts
+extension/dist/
+extension/*.zip
+
+# Logs
+logs/
+*.log
+Logs/
+
+# User Requested Exclusions
+task.md
+Transition_AssemblytoGemini.md
+walkthrough.md
+firstprompt.md
+implementation_plan.md
+AI_Notetaker_Antigravity_Prompts.md
