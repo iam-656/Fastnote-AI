@@ -6,9 +6,11 @@ import VideoPlayer from '@/components/VideoPlayer'
 import MeetingActions from '@/components/MeetingActions'
 import MeetingChatbot from '@/components/MeetingChatbot'
 import MeetingHeaderActions from '@/components/MeetingHeaderActions'
-import { ChevronLeft, Share2, Download, Clock, FileText, CheckCircle2, Video } from 'lucide-react'
+import { ChevronLeft, Clock, FileText, CheckCircle2, Video } from '@/components/icons'
 import Link from 'next/link'
 import { format } from 'date-fns'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 export const dynamic = 'force-dynamic'
 
@@ -37,12 +39,12 @@ export default async function MeetingDetailPage({ params }: { params: Promise<{ 
   const hasTranscript = chunks.length > 0
   const hasSummary = !!summary
 
-  const statusColor =
+  const statusVariant: 'success' | 'destructive' | 'warning' =
     (meeting.status === 'done' || hasTranscript)
-      ? 'text-emerald-400'
+      ? 'success'
       : meeting.status === 'recording'
-        ? 'text-red-400'
-        : 'text-amber-400'
+        ? 'destructive'
+        : 'warning'
   const statusLabel =
     (meeting.status === 'done' || hasTranscript)
       ? 'Completed'
@@ -61,29 +63,30 @@ export default async function MeetingDetailPage({ params }: { params: Promise<{ 
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-zinc-50 text-zinc-950">
       {/* ── Header ──────────────────────────────────────────────────────────── */}
-      <header className="border-b border-zinc-200 dark:border-zinc-800 bg-background/80 backdrop-blur-md sticky top-0 z-10">
+      <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white/90 backdrop-blur">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link
                 href="/dashboard"
-                className="rounded-full p-2 text-zinc-400 hover:bg-zinc-800 hover:text-white transition"
+                aria-label="Back to dashboard"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-zinc-200 bg-white shadow-sm transition hover:bg-zinc-100"
               >
-                <ChevronLeft className="h-6 w-6" />
+                <ChevronLeft className="h-4 w-4" />
               </Link>
               <div>
-                <h1 className="text-xl font-bold text-foreground">{meeting.title}</h1>
+                <h1 className="text-xl font-semibold tracking-tight text-zinc-950">{meeting.title}</h1>
                 <p className="text-xs text-zinc-500">
                   {format(new Date(meeting.started_at), 'MMMM d, yyyy • h:mm a')}
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <span className={`text-xs font-semibold px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 ${statusColor}`}>
+              <Badge variant={statusVariant}>
                 {statusLabel}
-              </span>
+              </Badge>
               <MeetingHeaderActions 
                 meetingTitle={meeting.title} 
                 transcriptText={transcriptText} 
@@ -101,52 +104,60 @@ export default async function MeetingDetailPage({ params }: { params: Promise<{ 
           <div className="lg:col-span-2 space-y-8">
 
             {/* Video Player */}
-            <div>
+            <Card>
+              <CardHeader className="pb-3">
               <div className="flex items-center gap-2 mb-3">
                 <Video className="h-4 w-4 text-zinc-500" />
-                <h2 className="text-sm font-medium text-zinc-400">Recording</h2>
+                <CardTitle className="text-base">Recording</CardTitle>
               </div>
+              </CardHeader>
+              <CardContent>
               <VideoPlayer meetingId={id} />
-            </div>
+              </CardContent>
+            </Card>
 
             {/* Stats row */}
             <div className="grid grid-cols-3 gap-4">
-              <div className="rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 text-center">
+              <div className="rounded-xl border border-zinc-200 bg-white p-4 text-center shadow-sm">
                 <Clock className="h-5 w-5 text-zinc-500 mx-auto mb-2" />
-                <p className="text-lg font-bold text-foreground">
+                <p className="text-lg font-semibold text-zinc-950">
                   {meeting.duration_seconds
                     ? `${Math.round(meeting.duration_seconds / 60)}m`
                     : '—'}
                 </p>
                 <p className="text-xs text-zinc-500">Duration</p>
               </div>
-              <div className="rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 text-center">
+              <div className="rounded-xl border border-zinc-200 bg-white p-4 text-center shadow-sm">
                 <FileText className="h-5 w-5 text-zinc-500 mx-auto mb-2" />
-                <p className="text-lg font-bold text-foreground">{chunks.length}</p>
+                <p className="text-lg font-semibold text-zinc-950">{chunks.length}</p>
                 <p className="text-xs text-zinc-500">Transcript lines</p>
               </div>
-              <div className="rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 text-center">
+              <div className="rounded-xl border border-zinc-200 bg-white p-4 text-center shadow-sm">
                 <CheckCircle2 className="h-5 w-5 text-zinc-500 mx-auto mb-2" />
-                <p className="text-lg font-bold text-foreground">{summary ? 'Ready' : 'Pending'}</p>
+                <p className="text-lg font-semibold text-zinc-950">{summary ? 'Ready' : 'Pending'}</p>
                 <p className="text-xs text-zinc-500">AI Summary</p>
               </div>
             </div>
 
             {/* Transcript */}
-            <div>
-              <h2 className="text-lg font-semibold text-foreground mb-6">Full Transcript</h2>
+            <Card>
+              <CardHeader>
+                <CardTitle>Full Transcript</CardTitle>
+              </CardHeader>
+              <CardContent>
               {hasTranscript ? (
                 <TranscriptViewer chunks={chunks} />
               ) : (
-                <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/20 p-10 text-center">
-                  <FileText className="h-8 w-8 text-zinc-400 dark:text-zinc-700 mx-auto mb-3" />
-                  <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">No transcript yet</p>
-                  <p className="text-xs text-zinc-400 dark:text-zinc-600 mt-1">
+                <div className="rounded-xl border border-dashed border-zinc-200 bg-zinc-50 p-10 text-center">
+                  <FileText className="h-8 w-8 text-zinc-400 mx-auto mb-3" />
+                  <p className="text-sm font-medium text-zinc-600">No transcript yet</p>
+                  <p className="text-xs text-zinc-500 mt-1">
                     Click &quot;Generate Transcription&quot; in the sidebar to create one.
                   </p>
                 </div>
               )}
-            </div>
+              </CardContent>
+            </Card>
           </div>
 
           {/* ── Right sidebar: actions + AI summary ─────────────────────── */}
@@ -168,22 +179,26 @@ export default async function MeetingDetailPage({ params }: { params: Promise<{ 
               />
 
               {/* AI Summary */}
-              <div>
-                <h2 className="text-lg font-semibold text-foreground mb-4">AI Insights</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>AI Insights</CardTitle>
+                </CardHeader>
+                <CardContent>
                 {summary ? (
                   <SummaryPanel summary={summary} />
                 ) : (
-                  <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/20 p-8 text-center">
-                    <div className="mx-auto h-10 w-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mb-4">
-                      <CheckCircle2 className="h-5 w-5 text-zinc-400 dark:text-zinc-600" />
+                  <div className="rounded-xl border border-dashed border-zinc-200 bg-zinc-50 p-8 text-center">
+                    <div className="mx-auto h-10 w-10 rounded-full border border-zinc-200 bg-white flex items-center justify-center mb-4">
+                      <CheckCircle2 className="h-5 w-5 text-zinc-400" />
                     </div>
-                    <p className="text-sm font-medium text-zinc-900 dark:text-white mb-1">No Summary Yet</p>
+                    <p className="text-sm font-medium text-zinc-900 mb-1">No Summary Yet</p>
                     <p className="text-xs text-zinc-500">
                       Transcribe the recording first, then generate an AI summary.
                     </p>
                   </div>
                 )}
-              </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
 

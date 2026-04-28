@@ -2,6 +2,9 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { Send, Bot, User, Loader2, Sparkles } from 'lucide-react'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -74,47 +77,49 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
   }
 
   return (
-    <div className="flex flex-col h-[400px] rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+    <Card className="h-[430px] overflow-hidden">
       {/* Header */}
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
-        <div className="rounded-lg bg-purple-100 dark:bg-purple-900/30 p-1.5">
-          <Sparkles className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+      <CardHeader className="border-b border-zinc-200 bg-zinc-50/70 px-4 py-3">
+        <div className="flex items-center gap-3">
+        <div className="rounded-md border border-zinc-200 bg-white p-1.5">
+          <Sparkles className="h-4 w-4 text-zinc-900" />
         </div>
         <div>
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">Ask AI</h2>
-          <p className="text-[10px] text-zinc-500">Meeting Chatbot</p>
+          <CardTitle className="text-sm">Ask AI</CardTitle>
+          <p className="text-[11px] text-zinc-500">Meeting assistant</p>
         </div>
-      </div>
+        </div>
+      </CardHeader>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <CardContent className="flex-1 overflow-y-auto space-y-4 p-4">
         {isInitializing ? (
           <div className="flex items-center justify-center h-full">
-            <Loader2 className="h-6 w-6 text-purple-500 animate-spin" />
+            <Loader2 className="h-6 w-6 animate-spin text-zinc-600" />
           </div>
         ) : (
           <>
             {messages.map((msg, i) => (
           <div key={i} className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             {msg.role === 'assistant' && (
-              <div className="flex-shrink-0 h-8 w-8 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center">
-                <Bot className="h-4 w-4 text-zinc-600 dark:text-zinc-400" />
+              <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100">
+                <Bot className="h-4 w-4 text-zinc-600" />
               </div>
             )}
             
             <div className={`
               max-w-[80%] rounded-2xl px-4 py-2.5 text-sm
               ${msg.role === 'user' 
-                ? 'bg-purple-600 text-white rounded-tr-sm' 
-                : 'bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-tl-sm'
+                ? 'rounded-tr-sm bg-zinc-950 text-white' 
+                : 'rounded-tl-sm border border-zinc-200 bg-white text-zinc-700 shadow-sm'
               }
             `}>
               {msg.content}
             </div>
 
             {msg.role === 'user' && (
-              <div className="flex-shrink-0 h-8 w-8 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
-                <User className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+              <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-900 bg-zinc-950">
+                <User className="h-4 w-4 text-white" />
               </div>
             )}
           </div>
@@ -122,10 +127,10 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
 
         {isLoading && (
           <div className="flex gap-3 justify-start">
-            <div className="flex-shrink-0 h-8 w-8 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center">
-              <Bot className="h-4 w-4 text-zinc-600 dark:text-zinc-400" />
+            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100">
+              <Bot className="h-4 w-4 text-zinc-600" />
             </div>
-            <div className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1">
+            <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-4 py-3 shadow-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" />
               <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '0.2s' }} />
               <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '0.4s' }} />
@@ -135,12 +140,12 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
         <div ref={messagesEndRef} />
           </>
         )}
-      </div>
+      </CardContent>
 
       {/* Input */}
-      <div className="p-3 border-t border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50">
-        <div className="relative flex items-center">
-          <input
+      <div className="border-t border-zinc-200 bg-zinc-50/70 p-3">
+        <div className="relative flex items-center gap-2">
+          <Input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -149,17 +154,18 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
             }}
             disabled={!hasTranscript || isLoading}
             placeholder={hasTranscript ? "Ask a question..." : "Transcribe meeting first..."}
-            className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-4 py-2.5 pr-10 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="h-10"
           />
-          <button
+          <Button
             onClick={handleSend}
             disabled={!input.trim() || !hasTranscript || isLoading}
-            className="absolute right-2 p-1.5 rounded-lg text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 disabled:opacity-50 transition"
+            size="icon"
+            className="h-10 w-10"
           >
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-          </button>
+          </Button>
         </div>
       </div>
-    </div>
+    </Card>
   )
 }

@@ -3,8 +3,16 @@ import time
 import os
 import httpx
 import traceback
-import google.generativeai as genai
-from google.generativeai.types import generation_types
+import warnings
+
+# Keep current SDK usage while silencing upstream deprecation warning at import time.
+with warnings.catch_warnings():
+    warnings.filterwarnings(
+        "ignore",
+        message=r"[\s\S]*google\.generativeai[\s\S]*",
+        category=FutureWarning,
+    )
+    import google.generativeai as genai
 from app.core.config import settings
 from app.services.supabase_service import supabase_service
 from app.services.transcript_cleaner import clean_transcript

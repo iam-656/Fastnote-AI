@@ -1,10 +1,12 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { Settings, LogOut, Moon, Sun, Monitor } from 'lucide-react'
+import { Settings, LogOut, Moon, Sun } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 
 export default function DashboardHeaderActions() {
   const [isOpen, setIsOpen] = useState(false)
@@ -37,23 +39,27 @@ export default function DashboardHeaderActions() {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <button 
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
         onClick={() => setIsOpen(!isOpen)}
-        className="rounded-full p-2.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-white transition focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+        className="gap-2"
       >
-        <Settings className="h-5 w-5" />
-      </button>
+        <Settings className="h-4 w-4" />
+        Settings
+      </Button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-56 rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/95 backdrop-blur-md p-1.5 shadow-xl ring-1 ring-black ring-opacity-5 z-50">
-          <div className="px-3 py-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+        <div className="absolute right-0 z-50 mt-2 w-64 rounded-xl border border-zinc-200 bg-white p-2 shadow-xl">
+          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
             Theme
           </div>
           <div className="flex items-center gap-1 p-1">
             <button
               onClick={() => setTheme('light')}
               className={`flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
-                mounted && theme === 'light' ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-white' : 'text-zinc-500 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200'
+                mounted && theme === 'light' ? 'bg-zinc-950 text-white' : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900'
               }`}
             >
               <Sun className="h-4 w-4" />
@@ -62,7 +68,7 @@ export default function DashboardHeaderActions() {
             <button
               onClick={() => setTheme('dark')}
               className={`flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
-                mounted && theme === 'dark' ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-white' : 'text-zinc-500 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200'
+                mounted && theme === 'dark' ? 'bg-zinc-950 text-white' : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900'
               }`}
             >
               <Moon className="h-4 w-4" />
@@ -70,11 +76,11 @@ export default function DashboardHeaderActions() {
             </button>
           </div>
 
-          <div className="my-1 border-t border-zinc-200 dark:border-zinc-800"></div>
+          <Separator className="my-2" />
 
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10 dark:hover:text-red-300 transition"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50"
           >
             <LogOut className="h-4 w-4" />
             Sign Out

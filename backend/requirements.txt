@@ -7,3 +7,5 @@ assemblyai
 pydantic
 python-dotenv
 google-generativeai
+joblib
+scikit-learn

@@ -3,6 +3,9 @@
 import { useState } from 'react'
 import { Video, Search, Loader2 } from 'lucide-react'
 import MeetingCard from './MeetingCard'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 
 export default function DashboardMeetingList({ initialMeetings }: { initialMeetings: any[] }) {
   const [meetings, setMeetings] = useState(initialMeetings)
@@ -42,56 +45,60 @@ export default function DashboardMeetingList({ initialMeetings }: { initialMeeti
   }
 
   return (
-    <div className="mt-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <h2 className="text-xl font-semibold text-zinc-900 dark:text-white">Recent Meetings</h2>
+    <section className="mt-10">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Recent meetings</h2>
+          <p className="mt-1 text-sm text-zinc-500">Search transcript content and review your latest recordings.</p>
+        </div>
         
-        <div className="relative w-full sm:w-96">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <Search className="h-4 w-4 text-zinc-400" />
+        <div className="flex w-full gap-2 sm:w-[28rem]">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+            <Input
+              type="text"
+              className="pl-9"
+              placeholder="Search transcript content..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value)
+                if (e.target.value === '') {
+                  setMeetings(initialMeetings)
+                }
+              }}
+              onKeyDown={handleKeyDown}
+            />
+            {isSearching && (
+              <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-zinc-500" />
+            )}
           </div>
-          <input
-            type="text"
-            className="block w-full pl-10 pr-10 py-2 border border-zinc-300 dark:border-zinc-700 rounded-xl leading-5 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 sm:text-sm transition-all"
-            placeholder="Search meeting contents... (Press Enter)"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value)
-              if (e.target.value === '') {
-                setMeetings(initialMeetings)
-              }
-            }}
-            onKeyDown={handleKeyDown}
-          />
-          {isSearching && (
-            <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
-              <Loader2 className="h-4 w-4 text-purple-500 animate-spin" />
-            </div>
-          )}
+          <Button onClick={handleSearch} disabled={isSearching}>
+            Search
+          </Button>
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         {meetings && meetings.length > 0 ? (
           meetings.map((meeting) => (
             <MeetingCard key={meeting.id} meeting={meeting} />
           ))
         ) : (
-          <div className="col-span-full flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/20 p-12 text-center">
-            <div className="rounded-full bg-zinc-100 dark:bg-zinc-900 p-4">
-              <Video className="h-8 w-8 text-zinc-400 dark:text-zinc-600" />
+          <Card className="col-span-full flex flex-col items-center justify-center border-dashed p-12 text-center">
+            <div className="rounded-full border border-zinc-200 bg-zinc-50 p-4">
+              <Video className="h-8 w-8 text-zinc-400" />
             </div>
-            <h3 className="mt-4 text-lg font-medium text-zinc-900 dark:text-white">
+            <h3 className="mt-4 text-lg font-semibold text-zinc-950">
               {initialMeetings.length > 0 ? "No matches found" : "No meetings yet"}
             </h3>
-            <p className="mt-2 text-zinc-500">
+            <p className="mt-2 max-w-sm text-sm text-zinc-500">
               {initialMeetings.length > 0 
-                ? "Try a different search query." 
+                ? "Try a different search query or clear the search input." 
                 : "Install the Chrome extension to start recording your meetings."}
             </p>
-          </div>
+          </Card>
         )}
       </div>
-    </div>
+    </section>
   )
 }

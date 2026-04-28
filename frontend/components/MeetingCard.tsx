@@ -3,6 +3,9 @@
 import Link from 'next/link'
 import { Calendar, Clock, ChevronRight, Trash2 } from 'lucide-react'
 import { format } from 'date-fns'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 
 interface MeetingCardProps {
   meeting: {
@@ -15,10 +18,10 @@ interface MeetingCardProps {
 }
 
 export default function MeetingCard({ meeting }: MeetingCardProps) {
-  const statusColors: Record<string, string> = {
-    recording: 'bg-red-500/10 text-red-500 border-red-500/20',
-    processing: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
-    done: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
+  const statusVariants: Record<string, 'destructive' | 'warning' | 'success'> = {
+    recording: 'destructive',
+    processing: 'warning',
+    done: 'success',
   }
 
   const handleDelete = async (e: React.MouseEvent) => {
@@ -43,38 +46,60 @@ export default function MeetingCard({ meeting }: MeetingCardProps) {
 
   return (
     <Link href={`/dashboard/meetings/${meeting.id}`}>
-      <div className="group relative rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50 p-5 transition hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
-        <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-zinc-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition">
-            {meeting.title}
-          </h3>
-          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${statusColors[meeting.status] || statusColors.done}`}>
-            {meeting.status}
-          </span>
-        </div>
+      <Card className="group relative h-full overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md">
+        <CardHeader className="pb-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="line-clamp-1 font-semibold tracking-tight text-zinc-950">
+                {meeting.title}
+              </h3>
+              <p className="mt-1 text-xs text-zinc-500">Meeting recording</p>
+            </div>
+            <Badge variant={statusVariants[meeting.status] || 'success'}>
+              {meeting.status}
+            </Badge>
+          </div>
+        </CardHeader>
         
-        <div className="mt-4 flex items-center gap-4 text-xs text-zinc-500">
-          <div className="flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5" />
-            {format(new Date(meeting.started_at), 'MMM d, yyyy')}
+        <CardContent>
+          <div className="grid grid-cols-2 gap-3 text-xs text-zinc-500">
+            <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3">
+              <div className="flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5" />
+                Date
+              </div>
+              <p className="mt-1 font-medium text-zinc-900">{format(new Date(meeting.started_at), 'MMM d, yyyy')}</p>
+            </div>
+            <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3">
+              <div className="flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5" />
+                Duration
+              </div>
+              <p className="mt-1 font-medium text-zinc-900">
+                {Math.floor((meeting.duration_seconds || 0) / 60)}m {(meeting.duration_seconds || 0) % 60}s
+              </p>
+            </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5" />
-            {Math.floor(meeting.duration_seconds / 60)}m {meeting.duration_seconds % 60}s
-          </div>
-        </div>
 
-        <div className="absolute bottom-5 right-5 opacity-0 transition group-hover:opacity-100 flex items-center gap-2">
-          <button 
-            onClick={handleDelete}
-            className="rounded-md p-1.5 text-zinc-500 hover:bg-red-500/10 hover:text-red-500 transition"
-            title="Delete Meeting"
-          >
-            <Trash2 className="h-4 w-4" />
-          </button>
-          <ChevronRight className="h-5 w-5 text-purple-500" />
-        </div>
-      </div>
+          <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-4">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={handleDelete}
+              className="text-zinc-500 hover:text-red-600"
+              title="Delete Meeting"
+            >
+              <Trash2 className="h-4 w-4" />
+              Delete
+            </Button>
+            <div className="flex items-center gap-1 text-sm font-medium text-zinc-950">
+              Open
+              <ChevronRight className="h-4 w-4" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </Link>
   )
 }
