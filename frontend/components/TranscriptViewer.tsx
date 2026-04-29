@@ -22,12 +22,12 @@ export default function TranscriptViewer({ chunks }: TranscriptViewerProps) {
           </div>
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-black">{chunk.speaker}</span>
-              <span className="text-[10px] text-zinc-600 font-medium">
+              <span className="text-sm font-semibold text-foreground">{chunk.speaker}</span>
+              <span className="text-[10px] text-muted-foreground font-medium">
                 {Math.floor(chunk.start_time / 60)}:{(chunk.start_time % 60).toFixed(0).padStart(2, '0')}
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-black">{chunk.text}</p>
+            <p className="text-sm leading-relaxed text-foreground">{chunk.text}</p>
           </div>
         </div>
       ))}

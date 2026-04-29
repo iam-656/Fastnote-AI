@@ -84,10 +84,10 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
   return (
     <Card className="h-[430px] overflow-hidden flex flex-col">
       {/* Header */}
-      <CardHeader className="border-b border-zinc-200 bg-zinc-50/70 px-4 py-3">
+      <CardHeader className="border-b border-border bg-muted/50 px-4 py-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-md border border-zinc-200 bg-white p-1.5">
-            <Sparkles className="h-4 w-4 text-zinc-900" />
+          <div className="rounded-md border border-border bg-card p-1.5">
+            <Sparkles className="h-4 w-4 text-foreground" />
           </div>
           <div>
             <CardTitle className="text-sm">Ask AI</CardTitle>
@@ -110,24 +110,24 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
             {messages.map((msg, i) => (
               <div key={i} className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 {msg.role === 'assistant' && (
-                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100">
-                    <Bot className="h-4 w-4 text-zinc-600" />
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-border bg-muted">
+                    <Bot className="h-4 w-4 text-muted-foreground" />
                   </div>
                 )}
                 
                 <div className={`
                   max-w-[80%] rounded-2xl px-4 py-2.5 text-sm
                   ${msg.role === 'user' 
-                    ? 'rounded-tr-sm bg-zinc-950 text-white' 
-                    : 'rounded-tl-sm border border-zinc-200 bg-white text-black shadow-sm'
+                    ? 'rounded-tr-sm bg-primary text-primary-foreground' 
+                    : 'rounded-tl-sm border border-border bg-card text-foreground shadow-sm'
                   }
                 `}>
                   {msg.content}
                 </div>
 
                 {msg.role === 'user' && (
-                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-900 bg-zinc-950">
-                    <User className="h-4 w-4 text-white" />
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-primary bg-primary">
+                    <User className="h-4 w-4 text-primary-foreground" />
                   </div>
                 )}
               </div>
@@ -135,10 +135,10 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
 
             {isLoading && (
               <div className="flex gap-3 justify-start">
-                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100">
-                  <Bot className="h-4 w-4 text-zinc-600" />
+                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-border bg-muted">
+                  <Bot className="h-4 w-4 text-muted-foreground" />
                 </div>
-                <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-4 py-3 shadow-sm">
+                <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-border bg-card px-4 py-3 shadow-sm">
                   <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" />
                   <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '0.2s' }} />
                   <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '0.4s' }} />
@@ -150,7 +150,7 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
       </CardContent>
 
       {/* Input */}
-      <div className="border-t border-zinc-200 bg-zinc-50/70 p-3">
+      <div className="border-t border-border bg-muted/50 p-3">
         <div className="relative flex items-center gap-2">
           <Input
             type="text"

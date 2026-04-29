@@ -63,21 +63,21 @@ export default async function MeetingDetailPage({ params }: { params: Promise<{ 
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-950">
+    <div className="min-h-screen bg-background text-foreground">
       {/* ── Header ──────────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link
                 href="/dashboard"
                 aria-label="Back to dashboard"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-zinc-200 bg-white shadow-sm transition hover:bg-zinc-100"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card shadow-sm transition hover:bg-muted"
               >
                 <ChevronLeft className="h-4 w-4" />
               </Link>
               <div>
-                <h1 className="text-xl font-semibold tracking-tight text-zinc-950">{meeting.title}</h1>
+                <h1 className="text-xl font-semibold tracking-tight text-foreground">{meeting.title}</h1>
                 <p className="text-xs text-zinc-500">
                   {format(new Date(meeting.started_at), 'MMMM d, yyyy • h:mm a')}
                 </p>
@@ -118,23 +118,23 @@ export default async function MeetingDetailPage({ params }: { params: Promise<{ 
 
             {/* Stats row */}
             <div className="grid grid-cols-3 gap-4">
-              <div className="rounded-xl border border-zinc-200 bg-white p-4 text-center shadow-sm">
+              <div className="rounded-xl border border-border bg-card p-4 text-center shadow-sm">
                 <Clock className="h-5 w-5 text-zinc-500 mx-auto mb-2" />
-                <p className="text-lg font-semibold text-zinc-950">
+                <p className="text-lg font-semibold text-foreground">
                   {meeting.duration_seconds
                     ? `${Math.round(meeting.duration_seconds / 60)}m`
                     : '—'}
                 </p>
                 <p className="text-xs text-zinc-500">Duration</p>
               </div>
-              <div className="rounded-xl border border-zinc-200 bg-white p-4 text-center shadow-sm">
+              <div className="rounded-xl border border-border bg-card p-4 text-center shadow-sm">
                 <FileText className="h-5 w-5 text-zinc-500 mx-auto mb-2" />
-                <p className="text-lg font-semibold text-zinc-950">{chunks.length}</p>
+                <p className="text-lg font-semibold text-foreground">{chunks.length}</p>
                 <p className="text-xs text-zinc-500">Transcript lines</p>
               </div>
-              <div className="rounded-xl border border-zinc-200 bg-white p-4 text-center shadow-sm">
+              <div className="rounded-xl border border-border bg-card p-4 text-center shadow-sm">
                 <CheckCircle2 className="h-5 w-5 text-zinc-500 mx-auto mb-2" />
-                <p className="text-lg font-semibold text-zinc-950">{summary ? 'Ready' : 'Pending'}</p>
+                <p className="text-lg font-semibold text-foreground">{summary ? 'Ready' : 'Pending'}</p>
                 <p className="text-xs text-zinc-500">AI Summary</p>
               </div>
             </div>
@@ -148,7 +148,7 @@ export default async function MeetingDetailPage({ params }: { params: Promise<{ 
               {hasTranscript ? (
                 <TranscriptViewer chunks={chunks} />
               ) : (
-                <div className="rounded-xl border border-dashed border-zinc-200 bg-zinc-50 p-10 text-center">
+                <div className="rounded-xl border border-dashed border-border bg-muted/50 p-10 text-center">
                   <FileText className="h-8 w-8 text-zinc-400 mx-auto mb-3" />
                   <p className="text-sm font-medium text-zinc-600">No transcript yet</p>
                   <p className="text-xs text-zinc-500 mt-1">
@@ -187,11 +187,11 @@ export default async function MeetingDetailPage({ params }: { params: Promise<{ 
                 {summary ? (
                   <SummaryPanel summary={summary} />
                 ) : (
-                  <div className="rounded-xl border border-dashed border-zinc-200 bg-zinc-50 p-8 text-center">
-                    <div className="mx-auto h-10 w-10 rounded-full border border-zinc-200 bg-white flex items-center justify-center mb-4">
+                  <div className="rounded-xl border border-dashed border-border bg-muted/50 p-8 text-center">
+                    <div className="mx-auto h-10 w-10 rounded-full border border-border bg-card flex items-center justify-center mb-4">
                       <CheckCircle2 className="h-5 w-5 text-zinc-400" />
                     </div>
-                    <p className="text-sm font-medium text-zinc-900 mb-1">No Summary Yet</p>
+                    <p className="text-sm font-medium text-foreground mb-1">No Summary Yet</p>
                     <p className="text-xs text-zinc-500">
                       Transcribe the recording first, then generate an AI summary.
                     </p>

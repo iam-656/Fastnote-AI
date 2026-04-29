@@ -51,15 +51,15 @@ export default function DashboardHeaderActions() {
       </Button>
 
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 w-64 rounded-xl border border-zinc-200 bg-white p-2 shadow-xl">
-          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        <div className="absolute right-0 z-50 mt-2 w-64 rounded-xl border border-border bg-popover p-2 shadow-xl">
+          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Theme
           </div>
           <div className="flex items-center gap-1 p-1">
             <button
               onClick={() => setTheme('light')}
               className={`flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
-                mounted && theme === 'light' ? 'bg-zinc-950 text-white' : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900'
+                mounted && theme === 'light' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
               <Sun className="h-4 w-4" />
@@ -68,7 +68,7 @@ export default function DashboardHeaderActions() {
             <button
               onClick={() => setTheme('dark')}
               className={`flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
-                mounted && theme === 'dark' ? 'bg-zinc-950 text-white' : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900'
+                mounted && theme === 'dark' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
               <Moon className="h-4 w-4" />
@@ -80,7 +80,7 @@ export default function DashboardHeaderActions() {
 
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 dark:hover:bg-red-950/30"
           >
             <LogOut className="h-4 w-4" />
             Sign Out
