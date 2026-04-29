@@ -20,7 +20,7 @@ export default function SummaryPanel({ summary }: SummaryPanelProps) {
           <Lightbulb className="h-5 w-5 text-zinc-900" />
           <h2 className="text-sm font-semibold text-zinc-950">Summary</h2>
         </div>
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm leading-relaxed text-zinc-700">
+        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm leading-relaxed text-black">
           {summary.tldr}
         </div>
       </section>
@@ -33,7 +33,7 @@ export default function SummaryPanel({ summary }: SummaryPanelProps) {
         </div>
         <ul className="space-y-3">
           {summary.bullet_summary.map((point, i) => (
-            <li key={i} className="flex gap-3 text-sm text-zinc-700">
+            <li key={i} className="flex gap-3 text-sm text-black">
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-zinc-950" />
               {point}
             </li>
@@ -50,7 +50,7 @@ export default function SummaryPanel({ summary }: SummaryPanelProps) {
         <div className="space-y-3">
           {summary.action_items.map((item, i) => (
             <div key={i} className="rounded-lg border border-zinc-200 bg-white p-3 text-sm shadow-sm">
-              <p className="text-zinc-900">{item.text}</p>
+              <p className="text-black">{item.text}</p>
               {item.owner && (
                 <span className="mt-2 inline-block rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] text-zinc-600">
                   Owner: {item.owner}
@@ -69,7 +69,7 @@ export default function SummaryPanel({ summary }: SummaryPanelProps) {
         </div>
         <ul className="space-y-3">
           {summary.key_decisions.map((decision, i) => (
-            <li key={i} className="flex gap-3 text-sm text-zinc-700">
+            <li key={i} className="flex gap-3 text-sm text-black">
               <CheckCircle2 className="mt-1 h-3.5 w-3.5 flex-shrink-0 text-zinc-500" />
               {decision}
             </li>

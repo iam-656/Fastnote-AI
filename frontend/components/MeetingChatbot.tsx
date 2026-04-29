@@ -21,7 +21,8 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [isInitializing, setIsInitializing] = useState(true)
-  const messagesEndRef = useRef<HTMLDivElement>(null)
+  const scrollContainerRef = useRef<HTMLDivElement>(null)
+  const prevMessagesLength = useRef(0)
 
   useEffect(() => {
     const fetchHistory = async () => {
@@ -43,7 +44,11 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
   }, [meetingId])
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    if (scrollContainerRef.current) {
+      const container = scrollContainerRef.current
+      container.scrollTop = container.scrollHeight
+    }
+    prevMessagesLength.current = messages.length
   }, [messages, isLoading])
 
   const handleSend = async () => {
@@ -77,22 +82,25 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
   }
 
   return (
-    <Card className="h-[430px] overflow-hidden">
+    <Card className="h-[430px] overflow-hidden flex flex-col">
       {/* Header */}
       <CardHeader className="border-b border-zinc-200 bg-zinc-50/70 px-4 py-3">
         <div className="flex items-center gap-3">
-        <div className="rounded-md border border-zinc-200 bg-white p-1.5">
-          <Sparkles className="h-4 w-4 text-zinc-900" />
-        </div>
-        <div>
-          <CardTitle className="text-sm">Ask AI</CardTitle>
-          <p className="text-[11px] text-zinc-500">Meeting assistant</p>
-        </div>
+          <div className="rounded-md border border-zinc-200 bg-white p-1.5">
+            <Sparkles className="h-4 w-4 text-zinc-900" />
+          </div>
+          <div>
+            <CardTitle className="text-sm">Ask AI</CardTitle>
+            <p className="text-[11px] text-zinc-500">Meeting assistant</p>
+          </div>
         </div>
       </CardHeader>
 
       {/* Messages */}
-      <CardContent className="flex-1 overflow-y-auto space-y-4 p-4">
+      <CardContent 
+        ref={scrollContainerRef}
+        className="flex-1 overflow-y-auto space-y-4 p-4 scroll-smooth"
+      >
         {isInitializing ? (
           <div className="flex items-center justify-center h-full">
             <Loader2 className="h-6 w-6 animate-spin text-zinc-600" />
@@ -100,44 +108,43 @@ export default function MeetingChatbot({ meetingId, hasTranscript }: MeetingChat
         ) : (
           <>
             {messages.map((msg, i) => (
-          <div key={i} className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            {msg.role === 'assistant' && (
-              <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100">
-                <Bot className="h-4 w-4 text-zinc-600" />
+              <div key={i} className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                {msg.role === 'assistant' && (
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100">
+                    <Bot className="h-4 w-4 text-zinc-600" />
+                  </div>
+                )}
+                
+                <div className={`
+                  max-w-[80%] rounded-2xl px-4 py-2.5 text-sm
+                  ${msg.role === 'user' 
+                    ? 'rounded-tr-sm bg-zinc-950 text-white' 
+                    : 'rounded-tl-sm border border-zinc-200 bg-white text-black shadow-sm'
+                  }
+                `}>
+                  {msg.content}
+                </div>
+
+                {msg.role === 'user' && (
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-900 bg-zinc-950">
+                    <User className="h-4 w-4 text-white" />
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {isLoading && (
+              <div className="flex gap-3 justify-start">
+                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100">
+                  <Bot className="h-4 w-4 text-zinc-600" />
+                </div>
+                <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-4 py-3 shadow-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '0.2s' }} />
+                  <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '0.4s' }} />
+                </div>
               </div>
             )}
-            
-            <div className={`
-              max-w-[80%] rounded-2xl px-4 py-2.5 text-sm
-              ${msg.role === 'user' 
-                ? 'rounded-tr-sm bg-zinc-950 text-white' 
-                : 'rounded-tl-sm border border-zinc-200 bg-white text-zinc-700 shadow-sm'
-              }
-            `}>
-              {msg.content}
-            </div>
-
-            {msg.role === 'user' && (
-              <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-900 bg-zinc-950">
-                <User className="h-4 w-4 text-white" />
-              </div>
-            )}
-          </div>
-        ))}
-
-        {isLoading && (
-          <div className="flex gap-3 justify-start">
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100">
-              <Bot className="h-4 w-4 text-zinc-600" />
-            </div>
-            <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-zinc-200 bg-white px-4 py-3 shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" />
-              <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '0.2s' }} />
-              <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '0.4s' }} />
-            </div>
-          </div>
-        )}
-        <div ref={messagesEndRef} />
           </>
         )}
       </CardContent>
